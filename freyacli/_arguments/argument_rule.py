@@ -75,7 +75,7 @@ class ArgumentRule:
 
 
     # --------------------------------------------------------------------------
-    def parse_user_values(self) -> fy.UserValues:
+    def parse_user_values(self) -> "fy.UserValues":
         """
         Parses the raw user values according to the argument type (e.g. `INT`, `STR`, etc.) and returns the parsed values encapsulated inside a `fy.UserValues` instance.
         A boolean is stored for flags of `TOGGLE` type. Alternatively, `True` can be stored when a flag is passed but its optional keyword argument isn't.
@@ -156,7 +156,7 @@ class ArgumentRule:
 
 
     # --------------------------------------------------------------------------
-    def _parse_arg_count(self, buffer: str) -> fy.ArgCount:
+    def _parse_arg_count(self, buffer: str) -> "fy.ArgCount":
         if not buffer:
             if self.default_value:
                 raise fy.FreyaSyntaxError(f"Flags with no arguments can't have a default value ('{self._raw_rule}')")

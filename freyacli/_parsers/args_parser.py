@@ -15,7 +15,7 @@ def _could_be_negative(s: str) -> bool:
 
 # //////////////////////////////////////////////////////////////////////////////
 class ArgsParser:
-    def __init__(self, fy_parser: fy.FreyaParser, app_name: str, version: str):
+    def __init__(self, fy_parser: "fy.FreyaParser", app_name: str, version: str):
         self._app_name: str = app_name
         self._version: str = version
         self._user_values: dict[str, fy.UserValues] = {}
@@ -47,7 +47,7 @@ class ArgsParser:
 
 
     # --------------------------------------------------------------------------
-    def get_user_values(self, key: str) -> fy.UserValues:
+    def get_user_values(self, key: str) -> "fy.UserValues":
         if key not in self._user_values:
             raise KeyError(f"Key '{key}' not found in the stored argument values.")
         return self._user_values[key]
@@ -220,7 +220,7 @@ class ArgsParser:
 
 
     # --------------------------------------------------------------------------
-    def _set_current_rule(self, rule: fy.ArgumentRule):
+    def _set_current_rule(self, rule: "fy.ArgumentRule"):
         self._current_rule = rule
         self._current_rule.touch()
 

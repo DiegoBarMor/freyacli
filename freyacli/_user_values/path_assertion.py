@@ -12,7 +12,7 @@ class PathAssertion(Enum):
     NO_ASSERTION = auto()
 
     # --------------------------------------------------------------------------
-    def __call__(self, uvs: fy.UserValues) -> list[fy.UserValues]:
+    def __call__(self, uvs: "fy.UserValues") -> "list[fy.UserValues]":
         """
         Asserts `Path` values inside a `fy.UserValues` instance.
         Returns a list of found errors, if any, wrapped inside the faulty `fy.UserValues` instances.
@@ -30,7 +30,7 @@ class PathAssertion(Enum):
 
     # --------------------------------------------------------------------------
     @classmethod
-    def _assert_file_in(cls, path_file: Path) -> fy.UserValues | None:
+    def _assert_file_in(cls, path_file: Path) -> "fy.UserValues | None":
         if not path_file.exists():
             return fy.UserValues.init_wrong(f"The specified file path '{path_file}' does not exist.")
         if path_file.is_dir():
@@ -39,7 +39,7 @@ class PathAssertion(Enum):
 
     # --------------------------------------------------------------------------
     @classmethod
-    def _assert_file_out(cls, path_file: Path) -> fy.UserValues | None:
+    def _assert_file_out(cls, path_file: Path) -> "fy.UserValues | None":
         if path_file.is_dir():
             return fy.UserValues.init_wrong(f"The specified file path '{path_file}' is a folder.")
         os.makedirs(path_file.parent, exist_ok = True)
@@ -47,7 +47,7 @@ class PathAssertion(Enum):
 
     # --------------------------------------------------------------------------
     @classmethod
-    def _assert_dir_out(cls, path_dir: Path) -> fy.UserValues | None:
+    def _assert_dir_out(cls, path_dir: Path) -> "fy.UserValues | None":
         if path_dir.is_file():
             return fy.UserValues.init_wrong(f"The specified folder path '{path_dir}' is a file.")
         os.makedirs(path_dir, exist_ok = True)

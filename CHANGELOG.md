@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.1] - 2026-11-30
+- Fixed issue with some unquoted annotations in Python 3.11.
+
+
 ## [0.5.0] - 2026-10-22
 - Refactored the handling of user-provided values.
     - Introduced the `UserValues` class.

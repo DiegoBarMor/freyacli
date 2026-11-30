@@ -18,7 +18,7 @@ class UserValues:
 
     # --------------------------------------------------------------------------
     @classmethod
-    def init_parse(cls, dtype: fy.ArgDType, raw_values: list[str], arg_name: str) -> "UserValues":
+    def init_parse(cls, dtype: "fy.ArgDType", raw_values: list[str], arg_name: str) -> "UserValues":
         obj = cls()
         obj.dtype = dtype
 
@@ -88,7 +88,7 @@ class UserValues:
         return obj
 
     # --------------------------------------------------------------------------
-    def assert_dtype(self, dtype: fy.ArgDType, arg_name: str = "") -> None:
+    def assert_dtype(self, dtype: "fy.ArgDType", arg_name: str = "") -> None:
         """
         Useful to prevent developers from using the wrong getter for the user value data.
         """
